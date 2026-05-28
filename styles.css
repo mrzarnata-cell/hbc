@@ -1,0 +1,371 @@
+/* ─── Fonts ─── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ─── Variables ─── */
+:root {
+  --blush: #e8c4b8;
+  --blush-dark: #d4a0a0;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a8;
+  --cream: #faf7f2;
+  --cream-dark: #f5efe8;
+  --charcoal: #2d2a24;
+  --text: #4a4540;
+  --text-light: #8a8580;
+  --white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(45,42,36,0.06);
+  --shadow-md: 0 8px 32px rgba(45,42,36,0.1);
+  --shadow-lg: 0 16px 64px rgba(45,42,36,0.14);
+  --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ─── Smooth reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Glass morphism ─── */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,169,110,0.15);
+}
+
+/* ─── Nav link underline ─── */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 1.5px;
+  background: var(--gold);
+  transition: transform 0.35s ease;
+  transform-origin: center;
+}
+.nav-underline:hover::after,
+.nav-underline.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ─── Hero parallax overlay ─── */
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(250,247,242,0.92) 0%, rgba(250,247,242,0.7) 50%, rgba(250,247,242,0.92) 100%);
+}
+
+/* ─── Service card ─── */
+.service-card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid rgba(201,169,110,0.12);
+  transition: all var(--transition);
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--blush), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(201,169,110,0.3);
+}
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ─── Gallery image hover ─── */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-item img {
+  transition: transform 0.8s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(45,42,36,0.6), transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* ─── Testimonial card ─── */
+.testimonial-card {
+  background: var(--white);
+  border: 1px solid rgba(201,169,110,0.1);
+  transition: all var(--transition);
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Booking modal ─── */
+.booking-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45,42,36,0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.booking-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.booking-modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: 92%;
+  max-width: 800px;
+  max-height: 90vh;
+  background: var(--white);
+  z-index: 201;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+.booking-modal.open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translate(-50%, -50%) scale(1);
+}
+.booking-modal::-webkit-scrollbar { width: 4px; }
+.booking-modal::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ─── Steps indicator ─── */
+.step-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--cream-dark);
+  color: var(--text-light);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+.step-dot.active {
+  background: var(--gold);
+  color: var(--white);
+  box-shadow: 0 0 0 4px rgba(201,169,110,0.2);
+}
+.step-dot.completed {
+  background: var(--charcoal);
+  color: var(--white);
+}
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--cream-dark);
+  transition: background 0.4s ease;
+}
+.step-line.completed {
+  background: var(--gold);
+}
+
+/* ─── Service select card in booking ─── */
+.service-option {
+  border: 2px solid var(--cream-dark);
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.service-option:hover {
+  border-color: var(--gold-light);
+}
+.service-option.selected {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.05);
+}
+.service-option .check {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.service-option.selected .check {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.service-option.selected .check svg {
+  display: block;
+}
+
+/* ─── Staff option ─── */
+.staff-option {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  padding: 8px;
+}
+.staff-option:hover {
+  border-color: var(--gold-light);
+}
+.staff-option.selected {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.05);
+}
+
+/* ─── Calendar ─── */
+.calendar-day {
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: var(--text);
+}
+.calendar-day:hover:not(.disabled):not(.empty) {
+  background: var(--cream-dark);
+}
+.calendar-day.selected {
+  background: var(--gold);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(201,169,110,0.3);
+}
+.calendar-day.disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+.calendar-day.empty {
+  cursor: default;
+}
+.calendar-day.today {
+  border: 1.5px solid var(--gold);
+}
+
+/* ─── Time slot ─── */
+.time-slot {
+  padding: 10px 18px;
+  border: 1.5px solid var(--cream-dark);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+.time-slot:hover {
+  border-color: var(--gold-light);
+}
+.time-slot.selected {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.08);
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+/* ─── Custom checkbox ─── */
+.custom-checkbox {
+  width: 20px; height: 20px;
+  border: 2px solid var(--cream-dark);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.custom-checkbox.checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.custom-checkbox.checked svg {
+  display: block;
+}
+
+/* ─── Confetti animation ─── */
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(200px) rotate(720deg); opacity: 0; }
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: confetti-fall 2s ease-in forwards;
+}
+
+/* ─── Pulse ring ─── */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ─── Responsive tweaks ─── */
+@media (max-width: 768px) {
+  .booking-modal {
+    width: 100%;
+    max-height: 100vh;
+    top: 0; left: 0;
+    transform: translate(0, 0) scale(1);
+    border-radius: 0;
+  }
+}

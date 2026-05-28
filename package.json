@@ -1,0 +1,13 @@
+{
+  "name": "haoua-beautycenter",
+  "version": "1.0.0",
+  "description": "Premium beauty salon booking website for Haoua Beauty Center",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemailer": "^8.0.9"
+  }
+}

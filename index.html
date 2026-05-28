@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haoua Beauty Center — Premium Beauty & Wellness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#e8c4b8',
+            'blush-dark': '#d4a0a0',
+            gold: '#c9a96e',
+            'gold-light': '#e8d5a8',
+            cream: '#faf7f2',
+            'cream-dark': '#f5efe8',
+            charcoal: '#2d2a24',
+            text: '#4a4540',
+            'text-light': '#8a8580',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─────────────────────────────── -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-[76px]">
+        <a href="#" class="flex items-center gap-3">
+          <img src="logo.jpeg" alt="Haoua Beauty Center" class="h-10 w-auto">
+        </a>
+        <nav class="hidden md:flex items-center gap-9">
+          <a href="#hero" class="nav-underline text-sm text-text-light hover:text-charcoal transition-colors tracking-wide">Home</a>
+          <a href="#about" class="nav-underline text-sm text-text-light hover:text-charcoal transition-colors tracking-wide">About</a>
+          <a href="#services" class="nav-underline text-sm text-text-light hover:text-charcoal transition-colors tracking-wide">Services</a>
+          <a href="#gallery" class="nav-underline text-sm text-text-light hover:text-charcoal transition-colors tracking-wide">Gallery</a>
+          <a href="#testimonials" class="nav-underline text-sm text-text-light hover:text-charcoal transition-colors tracking-wide">Reviews</a>
+          <a href="#contact" class="nav-underline text-sm text-text-light hover:text-charcoal transition-colors tracking-wide">Contact</a>
+          <a href="#" data-open-booking class="px-6 py-2.5 bg-gold text-white text-xs font-medium uppercase tracking-[2px] hover:bg-charcoal transition-all duration-300">Book Now</a>
+        </nav>
+        <button id="mobileMenuToggle" class="md:hidden flex flex-col gap-[5px] p-2 bg-none border-none cursor-pointer" aria-label="Toggle menu">
+          <span class="block w-6 h-[2px] bg-charcoal rounded transition-all duration-300"></span>
+          <span class="block w-6 h-[2px] bg-charcoal rounded transition-all duration-300"></span>
+          <span class="block w-6 h-[2px] bg-charcoal rounded transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="fixed top-0 right-[-100%] w-72 h-full bg-white z-50 shadow-2xl transition-all duration-400 ease-in-out md:hidden flex flex-col p-10 pt-24 gap-2">
+      <a href="#hero" class="text-lg text-text py-3 border-b border-cream-dark">Home</a>
+      <a href="#about" class="text-lg text-text py-3 border-b border-cream-dark">About</a>
+      <a href="#services" class="text-lg text-text py-3 border-b border-cream-dark">Services</a>
+      <a href="#gallery" class="text-lg text-text py-3 border-b border-cream-dark">Gallery</a>
+      <a href="#testimonials" class="text-lg text-text py-3 border-b border-cream-dark">Reviews</a>
+      <a href="#contact" class="text-lg text-text py-3 border-b border-cream-dark">Contact</a>
+      <a href="#" data-open-booking class="mt-4 px-6 py-3 bg-gold text-white text-center text-sm font-medium uppercase tracking-wider">Book Now</a>
+    </div>
+  </header>
+
+  <!-- ─── HERO ──────────────────────────────────── -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-[76px] overflow-hidden" style="background: linear-gradient(135deg, #faf7f2 0%, #f5efe8 50%, #faf7f2 100%);">
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(circle at 25% 25%, #c9a96e 1px, transparent 1px), radial-gradient(circle at 75% 75%, #c9a96e 1px, transparent 1px); background-size: 60px 60px;"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <span class="inline-block text-xs font-medium uppercase tracking-[4px] text-gold mb-6 border-b border-gold/30 pb-2">Haoua Beauty Center</span>
+          <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[1.1] mb-6">Unveil Your<br><span class="italic text-gold">Natural Radiance</span></h1>
+          <p class="text-text-light text-lg leading-relaxed mb-10 max-w-lg">Experience premium beauty treatments in a sanctuary designed for your well-being. Every service is crafted to celebrate your unique beauty.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" data-open-booking class="inline-block px-10 py-4 bg-gold text-white text-sm font-medium uppercase tracking-[2px] hover:bg-charcoal transition-all duration-300 shadow-lg shadow-gold/20 hover:shadow-xl">Book Your Appointment</a>
+            <a href="#services" class="inline-block px-10 py-4 border-2 border-charcoal/20 text-charcoal text-sm font-medium uppercase tracking-[2px] hover:border-charcoal/40 transition-all duration-300">Our Services</a>
+          </div>
+        </div>
+        <div class="reveal hidden lg:block">
+          <div class="relative">
+            <div class="aspect-[3/4] overflow-hidden shadow-2xl">
+              <img src="Screenshot 2026-05-28 102029.png" alt="Haoua Beauty Center" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-6 -left-6 bg-white p-6 shadow-xl max-w-[200px]">
+              <p class="font-serif text-3xl font-bold text-gold">50+</p>
+              <p class="text-xs text-text-light uppercase tracking-wider mt-1">Premium Treatments</p>
+            </div>
+            <div class="absolute -top-4 -right-4 w-20 h-20 bg-gold/10 rounded-full flex items-center justify-center">
+              <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────── -->
+  <section id="about" class="py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal order-2 lg:order-1">
+          <span class="text-xs font-medium uppercase tracking-[4px] text-gold">About Us</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4 mb-8 leading-tight">Where Beauty<br><span class="italic">Meets Excellence</span></h2>
+          <div class="space-y-5 text-text-light leading-relaxed">
+            <p>At Haoua Beauty Center, we believe beauty is a celebration of individuality. Our sanctuary offers a curated selection of premium treatments — from precision haircuts and transformative color to rejuvenating facials, flawless nail art, and breathtaking bridal makeup.</p>
+            <p>Every detail, from the calming ambiance to the products we use, is chosen to elevate your experience. Our team of passionate professionals stays ahead of the latest techniques to bring you world-class results in a space that feels like a retreat.</p>
+            <p>Step in, breathe, and let us reveal the most radiant version of you.</p>
+          </div>
+          <a href="#" data-open-booking class="mt-8 inline-flex items-center gap-3 text-charcoal font-medium border-b-2 border-gold pb-1 hover:gap-5 transition-all duration-300">
+            Begin Your Journey
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="reveal order-1 lg:order-2">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="aspect-[3/4] overflow-hidden shadow-xl">
+              <img src="Screenshot 2026-05-28 102051.png" alt="Salon interior" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-[3/4] overflow-hidden shadow-xl mt-12">
+              <img src="Screenshot 2026-05-28 102113.png" alt="Salon interior" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ──────────────────────────────── -->
+  <section id="services" class="py-24 md:py-32 bg-cream-dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center reveal mb-16">
+        <span class="text-xs font-medium uppercase tracking-[4px] text-gold">Our Expertise</span>
+        <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4">Our Services</h2>
+        <p class="text-text-light mt-4 max-w-xl mx-auto">Premium treatments tailored to your unique beauty. Each service is performed with precision, passion, and the finest products.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Hair Care -->
+        <div class="reveal">
+          <div class="bg-white px-6 py-8 mb-4 shadow-sm">
+            <span class="text-2xl font-serif text-gold italic">01</span>
+            <h3 class="font-serif text-xl text-charcoal mt-2">Hair Care</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Balayage</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>2h</span></div>
+              <button data-open-booking data-service="Balayage" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Haircut & Blowout</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Haircut & Blowout" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Deep Conditioning</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>45min</span></div>
+              <button data-open-booking data-service="Deep Conditioning" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Bridal Updo</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1.5h</span></div>
+              <button data-open-booking data-service="Bridal Updo" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nail Art & Care -->
+        <div class="reveal">
+          <div class="bg-white px-6 py-8 mb-4 shadow-sm">
+            <span class="text-2xl font-serif text-gold italic">02</span>
+            <h3 class="font-serif text-xl text-charcoal mt-2">Nail Art & Care</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Gel Extensions</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1.5h</span></div>
+              <button data-open-booking data-service="Gel Extensions" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Classic Manicure</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>45min</span></div>
+              <button data-open-booking data-service="Classic Manicure" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Spa Pedicure</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Spa Pedicure" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Custom Nail Art</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Custom Nail Art" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skincare & Facials -->
+        <div class="reveal">
+          <div class="bg-white px-6 py-8 mb-4 shadow-sm">
+            <span class="text-2xl font-serif text-gold italic">03</span>
+            <h3 class="font-serif text-xl text-charcoal mt-2">Skincare & Facials</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Glow Facial</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Glow Facial" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Hydrafacial</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Hydrafacial" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Chemical Peel</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>45min</span></div>
+              <button data-open-booking data-service="Chemical Peel" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Microdermabrasion</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Microdermabrasion" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Makeup & Bridal -->
+        <div class="reveal">
+          <div class="bg-white px-6 py-8 mb-4 shadow-sm">
+            <span class="text-2xl font-serif text-gold italic">04</span>
+            <h3 class="font-serif text-xl text-charcoal mt-2">Makeup & Bridal</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Evening Makeup</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Evening Makeup" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Bridal Package</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>3h</span></div>
+              <button data-open-booking data-service="Bridal Package" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+            <div class="service-card px-5 py-4">
+              <div class="flex items-center justify-between mb-1"><span class="font-medium text-sm text-charcoal">Makeup Trial</span></div>
+              <div class="flex items-center gap-2 text-xs text-text-light mb-2"><span>1h</span></div>
+              <button data-open-booking data-service="Makeup Trial" class="text-xs text-gold font-medium uppercase tracking-wider hover:text-charcoal transition-colors">Book Now →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INSTAGRAM GALLERY ─────────────────────── -->
+  <section id="gallery" class="py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center reveal mb-16">
+        <span class="text-xs font-medium uppercase tracking-[4px] text-gold">Instagram</span>
+        <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4">Follow Our Journey</h2>
+        <p class="text-text-light mt-2">@haoua.beautycenter</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 reveal">
+        <div class="gallery-item aspect-square"><img src="Screenshot 2026-05-28 101947.png" alt="Beauty work" class="w-full h-full object-cover"><div class="gallery-overlay flex items-center justify-center"><svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+        <div class="gallery-item aspect-square"><img src="Screenshot 2026-05-28 102029.png" alt="Beauty work" class="w-full h-full object-cover"><div class="gallery-overlay flex items-center justify-center"><svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+        <div class="gallery-item aspect-square"><img src="Screenshot 2026-05-28 102051.png" alt="Beauty work" class="w-full h-full object-cover"><div class="gallery-overlay flex items-center justify-center"><svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+        <div class="gallery-item aspect-square"><img src="Screenshot 2026-05-28 102113.png" alt="Beauty work" class="w-full h-full object-cover"><div class="gallery-overlay flex items-center justify-center"><svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+        <div class="gallery-item aspect-square"><img src="Screenshot 2026-05-28 102148.png" alt="Beauty work" class="w-full h-full object-cover"><div class="gallery-overlay flex items-center justify-center"><svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+        <div class="gallery-item aspect-square"><img src="Screenshot 2026-05-28 102213.png" alt="Beauty work" class="w-full h-full object-cover"><div class="gallery-overlay flex items-center justify-center"><svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ──────────────────────────── -->
+  <section id="testimonials" class="py-24 md:py-32 bg-charcoal text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center reveal mb-16">
+        <span class="text-xs font-medium uppercase tracking-[4px] text-gold">Testimonials</span>
+        <h2 class="font-serif text-4xl md:text-5xl text-white mt-4">What Our Clients Say</h2>
+        <p class="text-white/50 mt-4 max-w-xl mx-auto">Real stories from real clients who trust us with their beauty.</p>
+      </div>
+      <div class="relative reveal">
+        <div class="overflow-hidden" id="testimonialContainer">
+          <div class="flex transition-transform duration-500 ease-in-out" id="testimonialTrack">
+            <div class="min-w-full lg:min-w-[33.333%] px-4">
+              <div class="testimonial-card bg-white/5 border-white/10 p-8 rounded-lg h-full">
+                <div class="flex gap-1 mb-4"><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <p class="text-white/80 text-sm leading-relaxed mb-6">"Absolutely the most luxurious salon experience I have ever had. From the moment I walked in, I felt like royalty. Amina is a magician with color!"</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gold/30 flex items-center justify-center text-gold font-serif font-semibold">S</div><div><p class="font-medium text-sm">Sarah M.</p><p class="text-xs text-white/40">Balayage</p></div></div>
+              </div>
+            </div>
+            <div class="min-w-full lg:min-w-[33.333%] px-4">
+              <div class="testimonial-card bg-white/5 border-white/10 p-8 rounded-lg h-full">
+                <div class="flex gap-1 mb-4"><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <p class="text-white/80 text-sm leading-relaxed mb-6">"My gel extensions lasted over three weeks and looked flawless the entire time. Sophie's attention to detail is unmatched."</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gold/30 flex items-center justify-center text-gold font-serif font-semibold">J</div><div><p class="font-medium text-sm">Jessica L.</p><p class="text-xs text-white/40">Gel Extensions</p></div></div>
+              </div>
+            </div>
+            <div class="min-w-full lg:min-w-[33.333%] px-4">
+              <div class="testimonial-card bg-white/5 border-white/10 p-8 rounded-lg h-full">
+                <div class="flex gap-1 mb-4"><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <p class="text-white/80 text-sm leading-relaxed mb-6">"The Hydrafacial left my skin glowing for days. Marie customized the treatment perfectly for my sensitive skin. Highly recommend!"</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gold/30 flex items-center justify-center text-gold font-serif font-semibold">E</div><div><p class="font-medium text-sm">Emma R.</p><p class="text-xs text-white/40">Hydrafacial</p></div></div>
+              </div>
+            </div>
+            <div class="min-w-full lg:min-w-[33.333%] px-4">
+              <div class="testimonial-card bg-white/5 border-white/10 p-8 rounded-lg h-full">
+                <div class="flex gap-1 mb-4"><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <p class="text-white/80 text-sm leading-relaxed mb-6">"Claire did my bridal makeup and I have never felt more beautiful. She truly understood the vision and made it even better. Thank you!"</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gold/30 flex items-center justify-center text-gold font-serif font-semibold">O</div><div><p class="font-medium text-sm">Olivia T.</p><p class="text-xs text-white/40">Bridal Package</p></div></div>
+              </div>
+            </div>
+            <div class="min-w-full lg:min-w-[33.333%] px-4">
+              <div class="testimonial-card bg-white/5 border-white/10 p-8 rounded-lg h-full">
+                <div class="flex gap-1 mb-4"><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <p class="text-white/80 text-sm leading-relaxed mb-6">"The atmosphere is so calm and elegant. I come here for the spa pedicure every month and it is my favorite self-care ritual."</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gold/30 flex items-center justify-center text-gold font-serif font-semibold">S</div><div><p class="font-medium text-sm">Sophie K.</p><p class="text-xs text-white/40">Spa Pedicure</p></div></div>
+              </div>
+            </div>
+            <div class="min-w-full lg:min-w-[33.333%] px-4">
+              <div class="testimonial-card bg-white/5 border-white/10 p-8 rounded-lg h-full">
+                <div class="flex gap-1 mb-4"><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <p class="text-white/80 text-sm leading-relaxed mb-6">"Best haircut I have ever had. Amina listened to exactly what I wanted and delivered beyond expectations. The blowout was perfection."</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gold/30 flex items-center justify-center text-gold font-serif font-semibold">M</div><div><p class="font-medium text-sm">Maya D.</p><p class="text-xs text-white/40">Haircut & Blowout</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="testPrev" class="absolute -left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-all duration-300 text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="testNext" class="absolute -right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-all duration-300 text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER / CONTACT ──────────────────────── -->
+  <footer id="contact" class="bg-white border-t border-cream-dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div class="reveal">
+          <img src="logo.jpeg" alt="Haoua Beauty Center" class="h-10 w-auto mb-6">
+          <p class="text-text-light text-sm leading-relaxed">Premium beauty and wellness studio dedicated to helping you look and feel your absolute best.</p>
+          <a href="https://www.instagram.com/haoua.beautycenter/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-gold hover:text-charcoal transition-colors mt-6 text-sm font-medium">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @haoua.beautycenter
+          </a>
+        </div>
+        <div class="reveal">
+          <h4 class="font-serif text-lg text-charcoal mb-6">Hours</h4>
+          <div class="space-y-3 text-sm text-text-light">
+            <div class="flex justify-between"><span>Monday – Friday</span><span class="text-charcoal">9:00 AM – 8:00 PM</span></div>
+            <div class="flex justify-between"><span>Saturday</span><span class="text-charcoal">9:00 AM – 6:00 PM</span></div>
+            <div class="flex justify-between"><span>Sunday</span><span class="text-charcoal/30">Closed</span></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h4 class="font-serif text-lg text-charcoal mb-6">Contact</h4>
+          <div class="space-y-4 text-sm">
+            <div><span class="text-text-light">Phone</span><p class="text-charcoal font-medium">+XXX XXX XXX XXX</p></div>
+            <div><span class="text-text-light">Email</span><p class="text-charcoal font-medium">mr.zarnata@gmail.com</p></div>
+            <div><span class="text-text-light">Location</span><p class="text-charcoal font-medium">Your city — details coming soon</p></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h4 class="font-serif text-lg text-charcoal mb-6">Quick Links</h4>
+          <div class="space-y-3 text-sm">
+            <a href="#about" class="block text-text-light hover:text-charcoal transition-colors">About</a>
+            <a href="#services" class="block text-text-light hover:text-charcoal transition-colors">Services</a>
+            <a href="#gallery" class="block text-text-light hover:text-charcoal transition-colors">Gallery</a>
+            <a href="#" data-open-booking class="block text-gold font-medium hover:text-charcoal transition-colors">Book Appointment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-cream-dark">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-text-light">&copy; 2026 Haoua Beauty Center. All rights reserved.</p>
+        <div class="flex gap-4">
+          <a href="https://www.instagram.com/haoua.beautycenter/" target="_blank" rel="noopener" class="w-9 h-9 rounded-full border border-cream-dark flex items-center justify-center text-text-light hover:bg-gold hover:text-white hover:border-gold transition-all duration-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.5" fill="none"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── BOOKING MODAL ─────────────────────────── -->
+  <div class="booking-overlay" id="bookingOverlay"></div>
+  <div class="booking-modal rounded-2xl md:rounded-2xl" id="bookingModal">
+    <div class="flex items-center justify-between px-6 md:px-10 pt-6 md:pt-8 pb-4 border-b border-cream-dark">
+      <div class="flex items-center gap-4" id="stepIndicator">
+        <div class="step-dot">1</div>
+        <div class="step-line"></div>
+        <div class="step-dot">2</div>
+        <div class="step-line"></div>
+        <div class="step-dot">3</div>
+        <div class="step-line"></div>
+        <div class="step-dot">4</div>
+        <div class="step-line"></div>
+        <div class="step-dot">5</div>
+      </div>
+      <button onclick="closeBooking()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-cream-dark transition-colors" aria-label="Close">
+        <svg class="w-5 h-5 text-text-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="stepContent"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
