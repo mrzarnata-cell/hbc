@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
     user: 'mr.zarnata@gmail.com',
-    pass: 'pwbt qceq ubeu uwww'
+    pass: process.env.GMAIL_APP_PASSWORD
   }
 });
 
